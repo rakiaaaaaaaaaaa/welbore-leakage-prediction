@@ -1,0 +1,20 @@
+# Step 1 -- EDA
+pandas>=2.2
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+seaborn>=0.13
+
+# Step 2 -- Preprocessing
+scikit-learn>=1.4
+imbalanced-learn>=0.12
+
+# Step 3 -- Classical ML
+lightgbm>=4.6
+xgboost>=3.3
+catboost>=1.2
+optuna>=4.9
+
+# Later steps will append their own dependencies here as they're built
+# (torch / shap for steps 4-6, an LLM client for step 7,
+# flask/django for step 8, etc.)

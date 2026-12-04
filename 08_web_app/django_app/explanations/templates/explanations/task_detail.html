@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Explanations &mdash; {{ task_label }}{% endblock %}
+{% block content %}
+
+<h1 class="h4 mb-4">{{ task_label }}</h1>
+
+{% if error %}
+  <div class="alert alert-danger">Could not reach the Flask model API ({{ error }}).</div>
+{% else %}
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h2 class="h6">Top features (permutation importance)</h2>
+        <table class="table table-sm">
+          <thead><tr><th>Feature</th><th>Importance</th></tr></thead>
+          <tbody>
+            {% for row in data.permutation_importance|slice:":10" %}
+            <tr><td>{{ row.feature }}</td><td>{{ row.importance_mean|floatformat:4 }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h2 class="h6">Top features (SHAP mean |value|)</h2>
+        <table class="table table-sm">
+          <thead><tr><th>Feature</th><th>Mean |SHAP|</th></tr></thead>
+          <tbody>
+            {% for row in data.shap_summary|slice:":10" %}
+            <tr><td>{{ row.feature }}</td><td>{{ row.mean_abs_shap|floatformat:4 }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="h6 mb-3">Figures</h2>
+  <div class="row g-3">
+    {% for fig in data.figures %}
+    <div class="col-md-6">
+      <div class="card p-2">
+        <img src="{{ flask_api_url }}/api/explain/figure/{{ fig }}" class="img-fluid" alt="{{ fig }}">
+        <div class="small text-muted text-center mt-1">{{ fig }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+{% endif %}
+{% endblock %}

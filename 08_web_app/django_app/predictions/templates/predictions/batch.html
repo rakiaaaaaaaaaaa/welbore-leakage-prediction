@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Batch prediction{% endblock %}
+{% block content %}
+
+<h1 class="h4 mb-1">Batch prediction (CSV upload)</h1>
+<p class="text-muted mb-4">
+  Upload a CSV with the same columns as <code>model_ready_full.csv</code> (missing columns are
+  imputed automatically). Runs the classical model for the chosen task over every row and returns
+  a CSV with predictions appended. For the deep model, use the single-record form instead --
+  operation-history sequences don't fit a flat CSV row.
+</p>
+
+<form method="post" enctype="multipart/form-data" class="card p-4" style="max-width: 480px;">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Task</label>
+    <select class="form-select" name="task">
+      {% for task, label in task_labels.items %}
+      <option value="{{ task }}">{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">CSV file</label>
+    <input type="file" class="form-control" name="file" accept=".csv" required>
+  </div>
+  <button type="submit" class="btn btn-primary">Upload and predict</button>
+</form>
+
+{% endblock %}

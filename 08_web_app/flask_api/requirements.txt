@@ -1,0 +1,10 @@
+flask>=3.0
+flask-cors>=4.0
+pandas
+numpy
+scikit-learn
+joblib
+torch
+lightgbm
+xgboost
+catboost

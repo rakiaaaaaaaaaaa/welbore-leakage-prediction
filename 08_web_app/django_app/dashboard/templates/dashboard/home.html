@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load dashboard_extras %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<h1 class="h3 mb-4">Dashboard</h1>
+
+{% if flask_error %}
+  <div class="alert alert-danger">
+    Could not reach the Flask model API ({{ flask_error }}). Make sure
+    <code>08_web_app/flask_api/app.py</code> is running on port 5001.
+  </div>
+{% else %}
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card p-3">
+        <div class="text-muted small">Training rows</div>
+        <div class="metric-value">{{ summary.n_training_rows|floatformat:0 }}</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-3">
+        <div class="text-muted small">Leak prevalence</div>
+        <div class="metric-value">{{ leak_rate_pct }}%</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-3">
+        <div class="text-muted small">Deep model variant served</div>
+        <div class="metric-value text-capitalize">{{ summary.deep_variant }}</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="h5 mb-3">Model leaderboards (held-out grouped validation)</h2>
+  <div class="row g-3">
+    {% for lb in leaderboards %}
+    <div class="col-lg-4">
+      <div class="card p-3 h-100">
+        <h3 class="h6">{{ lb.label }}</h3>
+        {% if lb.best %}
+        <div class="mb-2">
+          <span class="badge {% if lb.best.Source == 'Deep' %}bg-primary{% else %}bg-secondary{% endif %}">
+            {{ lb.best.Source }}
+          </span>
+          <strong>{{ lb.best.Model }}</strong>
+          &mdash; {{ lb.metric }}={{ lb.best|get_item:lb.metric|fmt_metric }}
+        </div>
+        {% endif %}
+        <table class="table table-sm mb-0">
+          <thead><tr><th>Model</th><th>{{ lb.metric }}</th><th>Source</th></tr></thead>
+          <tbody>
+            {% for row in lb.rows %}
+            <tr>
+              <td>{{ row.Model }}</td>
+              <td>{{ row|get_item:lb.metric|fmt_metric }}</td>
+              <td><span class="badge {% if row.Source == 'Deep' %}bg-primary{% else %}bg-secondary{% endif %}">{{ row.Source }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="mt-4">
+    <a href="{% url 'predictions:choose_model' %}" class="btn btn-primary">Run a prediction</a>
+    <a href="{% url 'explanations:index' %}" class="btn btn-outline-secondary">View model explanations</a>
+  </div>
+
+{% endif %}
+{% endblock %}

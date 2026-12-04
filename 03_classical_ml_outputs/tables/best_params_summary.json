@@ -1,0 +1,25 @@
+{
+  "Q1": {
+    "LightGBM": {
+      "n_estimators": 308,
+      "num_leaves": 127,
+      "learning_rate": 0.16507260691901215,
+      "subsample": 1.0,
+      "colsample_bytree": 0.6,
+      "min_child_samples": 20
+    }
+  },
+  "Q2": {
+    "LightGBM": {
+      "n_estimators": 434,
+      "num_leaves": 63,
+      "learning_rate": 0.055828644680413556,
+      "subsample": 0.8,
+      "colsample_bytree": 0.6,
+      "min_child_samples": 50
+    }
+  },
+  "Q3": {
+    "Decision Tree": null
+  }
+}

@@ -1,0 +1,15 @@
+column,n_unique,missing_pct,top_value,top_value_pct
+conductor_cement_types,22,95.60169177756141,class a,56.026189203634424
+intermediate_cement_types,74,88.45512656008493,th cem/cem fndu,32.964552966928544
+liner_cement_types,41,98.02750020079574,class g,54.891250372430235
+production_cement_types,130,40.920996181942485,gpsl/gpcem/thx,21.958021088931627
+surface_cement_types,59,31.51983763950406,class g,59.88643190205109
+conductor_dominant_cement_type,11,95.60169177756141,class a,56.044004988419736
+intermediate_dominant_cement_type,15,88.45512656008493,th cem/cem fndu,33.346342456688106
+liner_dominant_cement_type,16,98.02750020079574,class g,55.675836726586546
+production_dominant_cement_type,18,40.920996181942485,gpsl/gpcem/thx,23.168976722594337
+surface_dominant_cement_type,16,31.51983763950406,class g,60.320393626455356
+Bottom_Hole_Bounds_N_S_Direction,2,0.00019589828177617055,S,50.02801350917198
+Bottom_Hole_Metes_E_W_Direction,2,0.00019589828177617055,E,50.07914306087747
+Surface_Hole_Bounds_N_S_Direction,3,0.00019589828177617055,S,50.2593698331727
+Surface_Hole_Metes_E_W_Direction,3,0.00019589828177617055,E,50.09501085278607

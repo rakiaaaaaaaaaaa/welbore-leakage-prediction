@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Predict &mdash; {{ task_label }}{% endblock %}
+{% block content %}
+
+<h1 class="h4 mb-1">{{ task_label }}</h1>
+<p class="text-muted mb-4">
+  Auto-generated from the model's full feature list ({{ schema.fields|length }} fields) &mdash;
+  every field is pre-filled with the dataset median/most-common value, so you only need to
+  change what you actually know. Leave a field blank to explicitly mark it as missing.
+</p>
+
+<form method="post"
+      action="{% if model == 'classical' %}{% url action_url_name task %}{% else %}{% url action_url_name %}{% endif %}">
+  {% csrf_token %}
+
+  <div class="row g-3">
+    {% for field in schema.fields %}
+    <div class="col-md-4">
+      <label class="form-label small">{{ field.label }}</label>
+      {% if field.type == "select" %}
+        <select class="form-select form-select-sm" name="{{ field.name }}">
+          {% for opt in field.options %}
+          <option value="{{ opt }}" {% if opt == field.default %}selected{% endif %}>{{ opt }}</option>
+          {% endfor %}
+        </select>
+      {% else %}
+        <input type="number" step="any" class="form-control form-control-sm"
+               name="{{ field.name }}" value="{{ field.default }}">
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  {% if model == "deep" %}
+  <hr class="my-4">
+  <h2 class="h6">Operation history (optional)</h2>
+  <p class="text-muted small">Add past well operations the sequence encoder can use. Leave empty for
+    "no known operation history".</p>
+  <div id="op-history-rows"></div>
+  <button type="button" class="btn btn-sm btn-outline-secondary mb-3" id="add-op-row">+ Add operation</button>
+
+  <template id="op-row-template">
+    <div class="row g-2 mb-2 op-row">
+      <div class="col-md-4">
+        <select class="form-select form-select-sm" name="op_type[]">
+          {% for token in schema.op_tokens %}
+          <option value="{{ token }}">{{ token }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-4">
+        <input type="number" class="form-control form-control-sm" name="op_age_days[]"
+               placeholder="age (days) when performed">
+      </div>
+      <div class="col-md-2">
+        <button type="button" class="btn btn-sm btn-outline-danger remove-op-row">Remove</button>
+      </div>
+    </div>
+  </template>
+  {% endif %}
+
+  <div class="mt-4">
+    <button type="submit" class="btn btn-primary">Run prediction</button>
+    <a href="{% url 'predictions:choose_model' %}" class="btn btn-link">Back</a>
+  </div>
+</form>
+
+{% if model == "deep" %}
+<script>
+  const container = document.getElementById("op-history-rows");
+  const tmpl = document.getElementById("op-row-template");
+  document.getElementById("add-op-row").addEventListener("click", () => {
+    const clone = tmpl.content.cloneNode(true);
+    clone.querySelector(".remove-op-row").addEventListener("click", (e) => {
+      e.target.closest(".op-row").remove();
+    });
+    container.appendChild(clone);
+  });
+</script>
+{% endif %}
+
+{% endblock %}

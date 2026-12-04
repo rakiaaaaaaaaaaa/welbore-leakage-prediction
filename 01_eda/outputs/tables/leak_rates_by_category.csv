@@ -1,0 +1,187 @@
+feature,category,leak_rate,n
+conductor_cement_types,cement slurry,0.0,1
+conductor_cement_types,class a,0.00850624055966293,12579
+conductor_cement_types,class a | class c,0.0,1
+conductor_cement_types,class a | gpsl/gpcem/thx,0.16666666666666666,6
+conductor_cement_types,class a | portland,0.0,2
+conductor_cement_types,class b,0.0,10
+conductor_cement_types,class c,0.03090507726269316,453
+conductor_cement_types,class c | class g,0.0,2
+conductor_cement_types,class c | portland,0.0,1
+conductor_cement_types,class g,0.019492460463405664,8157
+conductor_cement_types,class g | gpsl/gpcem/thx,0.0,1
+conductor_cement_types,class g | light weight,0.0,1
+conductor_cement_types,class g | portland,0.0,1
+conductor_cement_types,common,0.028985507246376812,69
+conductor_cement_types,gpsl/gpcem/thx,0.03389830508474576,59
+conductor_cement_types,gpsl/gpcem/thx | th cem/cem fndu,0.0,1
+conductor_cement_types,light weight,0.019230769230769232,104
+conductor_cement_types,portland,0.0,5
+conductor_cement_types,poz,0.0,14
+conductor_cement_types,th cem/cem fndu,0.01627670396744659,983
+intermediate_cement_types,class a,0.13873626373626374,728
+intermediate_cement_types,class a | class g,0.13953488372093023,129
+intermediate_cement_types,class a | light weight,0.03805970149253731,1340
+intermediate_cement_types,class c,0.08116385911179173,1306
+intermediate_cement_types,class c | class g,0.10245901639344263,244
+intermediate_cement_types,class c | light weight,0.04219409282700422,1659
+intermediate_cement_types,class g,0.09760872605230038,7151
+intermediate_cement_types,class g | gpsl/gpcem/thx,0.11011904761904762,336
+intermediate_cement_types,class g | light weight,0.07228213348877878,6862
+intermediate_cement_types,class g | portland,0.1932367149758454,207
+intermediate_cement_types,class g | poz,0.1566579634464752,2298
+intermediate_cement_types,class g | th cem/cem fndu,0.07035175879396985,199
+intermediate_cement_types,gpsl/gpcem/thx,0.08758982326665372,5149
+intermediate_cement_types,gpsl/gpcem/thx | light weight,0.06704397039616891,2297
+intermediate_cement_types,gpsl/gpcem/thx | poz,0.06060606060606061,198
+intermediate_cement_types,light weight,0.0662873399715505,7030
+intermediate_cement_types,light weight | poz,0.09667673716012085,331
+intermediate_cement_types,light weight | th cem/cem fndu,0.06616541353383458,665
+intermediate_cement_types,poz,0.14983164983164984,594
+intermediate_cement_types,th cem/cem fndu,0.06979976321614248,19427
+liner_cement_types,class a,0.1270718232044199,181
+liner_cement_types,class c,0.053973013493253376,667
+liner_cement_types,class c | light weight,0.1111111111111111,9
+liner_cement_types,class g,0.1566853627646101,5527
+liner_cement_types,class g | gpsl/gpcem/thx,0.10526315789473684,19
+liner_cement_types,class g | light weight,0.136986301369863,73
+liner_cement_types,class g | portland,0.2222222222222222,9
+liner_cement_types,class g | poz,0.13725490196078433,102
+liner_cement_types,class g | th cem/cem fndu,0.1891891891891892,37
+liner_cement_types,g + 18 pc salt,0.06896551724137931,29
+liner_cement_types,gpsl/gpcem/thx,0.13962264150943396,795
+liner_cement_types,gpsl/gpcem/thx | light weight,0.0,12
+liner_cement_types,gpsl/gpcem/thx | poz,0.3333333333333333,36
+liner_cement_types,light weight,0.0687960687960688,814
+liner_cement_types,light weight | th cem/cem fndu,0.0,11
+liner_cement_types,not specified,0.0,7
+liner_cement_types,portland,0.2542372881355932,59
+liner_cement_types,poz,0.19373219373219372,351
+liner_cement_types,poz | th cem/cem fndu,0.1111111111111111,9
+liner_cement_types,th cem/cem fndu,0.050078247261345854,1278
+production_cement_types,class a,0.03120257966616085,10544
+production_cement_types,class a | class g,0.07323688969258589,1106
+production_cement_types,class a | light weight,0.03848620910840282,1559
+production_cement_types,class c,0.0475482912332838,10095
+production_cement_types,class c | light weight,0.058953574060427415,1357
+production_cement_types,class g,0.06294051166135826,48665
+production_cement_types,class g | gpsl/gpcem/thx,0.09201741654571843,3445
+production_cement_types,class g | light weight,0.0804959289415248,21616
+production_cement_types,class g | portland,0.11822315494928297,2859
+production_cement_types,class g | poz,0.11652542372881355,23128
+production_cement_types,class g | th cem/cem fndu,0.08811354228267297,1691
+production_cement_types,g + 15 pc salt,0.016611295681063124,903
+production_cement_types,gpsl/gpcem/thx,0.049953942102958275,66221
+production_cement_types,gpsl/gpcem/thx | light weight,0.07603716790995943,7641
+production_cement_types,gpsl/gpcem/thx | poz,0.10341805433829973,9128
+production_cement_types,gpsl/gpcem/thx | th cem/cem fndu,0.07824540604623592,1687
+production_cement_types,light weight,0.04110331632653061,31360
+production_cement_types,light weight | poz,0.10691144708423327,926
+production_cement_types,poz,0.11532870295590374,6191
+production_cement_types,th cem/cem fndu,0.09302852995872454,44094
+surface_cement_types,cement slurry,0.35714285714285715,154
+surface_cement_types,class a,0.05830531488426225,61864
+surface_cement_types,class a | class g,0.07942238267148015,554
+surface_cement_types,class a | gpsl/gpcem/thx,0.06707317073170732,164
+surface_cement_types,class b,0.06097560975609756,82
+surface_cement_types,class c,0.05379639087504256,32307
+surface_cement_types,class c | class g,0.08771929824561403,342
+surface_cement_types,class c | light weight,0.18471337579617833,157
+surface_cement_types,class g,0.07542095583844849,209345
+surface_cement_types,class g | gpsl/gpcem/thx,0.10679611650485436,412
+surface_cement_types,class g | light weight,0.06572769953051644,213
+surface_cement_types,class g | portland,0.21269487750556793,898
+surface_cement_types,class g | th cem/cem fndu,0.102803738317757,428
+surface_cement_types,gpsl/gpcem/thx,0.08413683793422269,7571
+surface_cement_types,gpsl/gpcem/thx | light weight,0.21052631578947367,114
+surface_cement_types,light weight,0.0555198973042362,3116
+surface_cement_types,not specified,0.0975609756097561,82
+surface_cement_types,portland,0.0967741935483871,62
+surface_cement_types,poz,0.09563409563409564,481
+surface_cement_types,th cem/cem fndu,0.07534335320031096,30872
+conductor_dominant_cement_type,cement slurry,0.0,1
+conductor_dominant_cement_type,class a,0.008503536517523643,12583
+conductor_dominant_cement_type,class b,0.0,10
+conductor_dominant_cement_type,class c,0.030634573304157548,457
+conductor_dominant_cement_type,class g,0.01948529411764706,8160
+conductor_dominant_cement_type,common,0.028985507246376812,69
+conductor_dominant_cement_type,gpsl/gpcem/thx,0.046875,64
+conductor_dominant_cement_type,light weight,0.01904761904761905,105
+conductor_dominant_cement_type,portland,0.0,5
+conductor_dominant_cement_type,poz,0.0,14
+conductor_dominant_cement_type,th cem/cem fndu,0.016260162601626018,984
+intermediate_dominant_cement_type,cement blend,0.0,7
+intermediate_dominant_cement_type,cement slurry,0.0,2
+intermediate_dominant_cement_type,class a,0.1269083969465649,1048
+intermediate_dominant_cement_type,class b,0.0,1
+intermediate_dominant_cement_type,class c,0.08292682926829269,1640
+intermediate_dominant_cement_type,class g,0.09835660447300136,8093
+intermediate_dominant_cement_type,common,0.0,1
+intermediate_dominant_cement_type,g + 2 pc salt,0.0,1
+intermediate_dominant_cement_type,gpsl/gpcem/thx,0.09017278617710583,5556
+intermediate_dominant_cement_type,light weight,0.06414371505487679,19316
+intermediate_dominant_cement_type,not specified,0.29411764705882354,17
+intermediate_dominant_cement_type,portland,0.13414634146341464,164
+intermediate_dominant_cement_type,poz,0.14106674438939085,3431
+intermediate_dominant_cement_type,slag,0.0,4
+intermediate_dominant_cement_type,th cem/cem fndu,0.06986566252798697,19652
+liner_dominant_cement_type,cement blend,0.0,1
+liner_dominant_cement_type,cement slurry,0.3333333333333333,3
+liner_dominant_cement_type,class a,0.125,184
+liner_dominant_cement_type,class b,0.0,3
+liner_dominant_cement_type,class c,0.05389221556886228,668
+liner_dominant_cement_type,class g,0.15715305030324653,5606
+liner_dominant_cement_type,common,0.0,7
+liner_dominant_cement_type,g + 15 pc salt,0.0,1
+liner_dominant_cement_type,g + 18 pc salt,0.06896551724137931,29
+liner_dominant_cement_type,g + 37 pc salt,0.0,1
+liner_dominant_cement_type,gpsl/gpcem/thx,0.13848039215686275,816
+liner_dominant_cement_type,light weight,0.0707070707070707,891
+liner_dominant_cement_type,not specified,0.0,8
+liner_dominant_cement_type,portland,0.2542372881355932,59
+liner_dominant_cement_type,poz,0.1845841784989858,493
+liner_dominant_cement_type,th cem/cem fndu,0.050808314087759814,1299
+production_dominant_cement_type,cement blend,0.15789473684210525,57
+production_dominant_cement_type,cement slurry,0.0375,80
+production_dominant_cement_type,class a,0.03449390096130544,12379
+production_dominant_cement_type,class b,0.0,19
+production_dominant_cement_type,class c,0.04922595233953731,11498
+production_dominant_cement_type,class g,0.0657988207714712,56308
+production_dominant_cement_type,g + 10 pc salt,0.030303030303030304,33
+production_dominant_cement_type,g + 15 pc salt,0.0187018701870187,909
+production_dominant_cement_type,g + 18 pc salt,0.10638297872340426,188
+production_dominant_cement_type,g + 2 pc salt,0.0,1
+production_dominant_cement_type,g + 37 pc salt,0.3333333333333333,3
+production_dominant_cement_type,gpsl/gpcem/thx,0.052595423124812156,69873
+production_dominant_cement_type,light weight,0.05866771481304259,58516
+production_dominant_cement_type,not specified,0.1244343891402715,442
+production_dominant_cement_type,portland,0.1155680224403927,3565
+production_dominant_cement_type,poz,0.11403169694626981,41392
+production_dominant_cement_type,slag,0.0,3
+production_dominant_cement_type,th cem/cem fndu,0.09154899166558708,46314
+surface_dominant_cement_type,cement blend,0.0,1
+surface_dominant_cement_type,cement slurry,0.35714285714285715,154
+surface_dominant_cement_type,class a,0.05864760259731951,62526
+surface_dominant_cement_type,class b,0.05952380952380952,84
+surface_dominant_cement_type,class c,0.05427802580881903,32702
+surface_dominant_cement_type,class g,0.07591220798436893,210862
+surface_dominant_cement_type,g + 15 pc salt,0.0,6
+surface_dominant_cement_type,g + 2 pc salt,0.0,5
+surface_dominant_cement_type,g + 37 pc salt,0.25,4
+surface_dominant_cement_type,gpsl/gpcem/thx,0.08415777977643582,7783
+surface_dominant_cement_type,light weight,0.06594961788848004,3533
+surface_dominant_cement_type,not specified,0.0975609756097561,82
+surface_dominant_cement_type,portland,0.2275449101796407,167
+surface_dominant_cement_type,poz,0.09829867674858223,529
+surface_dominant_cement_type,slag,0.0,2
+surface_dominant_cement_type,th cem/cem fndu,0.07597173144876325,31130
+Bottom_Hole_Bounds_N_S_Direction,N,0.07217032353160245,255091
+Bottom_Hole_Bounds_N_S_Direction,S,0.07201901502484562,255377
+Bottom_Hole_Metes_E_W_Direction,E,0.07262222361307787,255638
+Bottom_Hole_Metes_E_W_Direction,W,0.07156535729702154,254830
+Surface_Hole_Bounds_N_S_Direction, ,0.0,1
+Surface_Hole_Bounds_N_S_Direction,N,0.07159651686234045,253909
+Surface_Hole_Bounds_N_S_Direction,S,0.07258787486650192,256558
+Surface_Hole_Metes_E_W_Direction, ,0.0,1
+Surface_Hole_Metes_E_W_Direction,E,0.07286122658073901,255719
+Surface_Hole_Metes_E_W_Direction,W,0.07132538822679668,254748

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Prediction result{% endblock %}
+{% block content %}
+
+<h1 class="h4 mb-1">Prediction result</h1>
+<p class="text-muted mb-4">{{ task_label }} &mdash; served by the
+  <span class="badge {% if model == 'deep' %}bg-primary{% else %}bg-secondary{% endif %}">{{ model }}</span> model.
+</p>
+
+<div class="card p-4 mb-4" style="max-width: 480px;">
+  <table class="table table-borderless mb-0">
+    <tbody>
+      {% if "leak_probability" in result %}
+      <tr>
+        <td class="text-muted">Leak probability</td>
+        <td class="text-end fw-bold">{{ result.leak_probability|floatformat:4 }}
+          ({% if result.predicted_class %}predicted: leak{% else %}predicted: no leak{% endif %})</td>
+      </tr>
+      {% endif %}
+      {% if "predicted_days_to_leak" in result %}
+      <tr>
+        <td class="text-muted">Predicted time to leak</td>
+        <td class="text-end fw-bold">{{ result.predicted_days_to_leak|floatformat:1 }} days</td>
+      </tr>
+      {% endif %}
+      {% if "predicted_flow_m3d" in result %}
+      <tr>
+        <td class="text-muted">Predicted severity (flow rate)</td>
+        <td class="text-end fw-bold">{{ result.predicted_flow_m3d|floatformat:2 }} m3/d</td>
+      </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+
+<button class="btn btn-outline-secondary" id="download-report">Download report (.txt)</button>
+<a href="{% url 'predictions:choose_model' %}" class="btn btn-link">Run another prediction</a>
+
+<script id="result-data" type="application/json">{{ result_json|safe }}</script>
+<script>
+  document.getElementById("download-report").addEventListener("click", () => {
+    const data = JSON.parse(document.getElementById("result-data").textContent);
+    let lines = ["Wellbore Leakage Prediction Report", "Model: {{ model }}", "Task: {{ task_label|escapejs }}", ""];
+    for (const [k, v] of Object.entries(data)) {
+      lines.push(`${k}: ${v}`);
+    }
+    const blob = new Blob([lines.join("\n")], {type: "text/plain"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "prediction_report.txt";
+    a.click();
+  });
+</script>
+{% endblock %}

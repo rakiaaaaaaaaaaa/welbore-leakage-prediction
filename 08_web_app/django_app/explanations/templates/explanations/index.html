@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Explanations{% endblock %}
+{% block content %}
+<h1 class="h4 mb-1">Model explanations</h1>
+<p class="text-muted mb-4">
+  From step 6 (XAI): feature importance (native + permutation), SHAP, LIME, and Partial
+  Dependence Plots for the best <strong>classical</strong> model per task. The deep multi-task
+  model is excluded from this stage &mdash; SHAP/PDP target scikit-learn-compatible tabular
+  estimators, not the multi-input (tabular + sequence) architecture; step 5's comparison also
+  shows tree ensembles winning Q1/Q2 anyway.
+</p>
+<div class="row g-3">
+  {% for task, label in task_labels.items %}
+  <div class="col-md-4">
+    <a href="{% url 'explanations:task_detail' task %}" class="card p-4 text-decoration-none text-dark h-100">
+      <h2 class="h6">{{ label }}</h2>
+      <span class="text-muted small">View importance, SHAP, LIME, PDP &rarr;</span>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
